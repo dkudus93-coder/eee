@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ми Гён — Корейское кафе</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --dark-red: #922B21;
+    --gold: #D4A854;
+    --ink: #1a1008;
+    --cream: #F5EFE0;
+    --paper: #FBF7EE;
+    --smoke: rgba(26,16,8,0.06);
+    --border: rgba(192,57,43,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: var(--ink);
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 40%, rgba(192,57,43,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(212,168,84,0.10) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  /* Bamboo lines */
+  .hero-bg::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 59px,
+        rgba(255,255,255,0.025) 60px
+      );
+    z-index: 0;
+  }
+
+  /* Decorative circles */
+  .circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(212,168,84,0.15);
+    animation: rotate 30s linear infinite;
+  }
+  .circle-1 { width: 600px; height: 600px; top: -100px; left: -150px; animation-duration: 40s; }
+  .circle-2 { width: 400px; height: 400px; bottom: -80px; right: -80px; animation-direction: reverse; animation-duration: 25s; }
+  .circle-3 { width: 250px; height: 250px; top: 60px; right: 120px; animation-duration: 18s; }
+
+  @keyframes rotate { to { transform: rotate(360deg); } }
+
+  .hero-content {
+    position: relative; z-index: 1;
+    padding: 2rem;
+  }
+
+  .korean-top {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(0.8rem, 2vw, 1rem);
+    letter-spacing: 0.4em;
+    color: var(--gold);
+    opacity: 0.8;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 1s 0.2s both;
+  }
+
+  .logo-kr {
+    font-family: 'Noto Serif KR', serif;
+    font-size: clamp(3rem, 10vw, 7rem);
+    font-weight: 700;
+    color: #fff;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    animation: fadeUp 1s 0.4s both;
+  }
+
+  .logo-kr span {
+    color: var(--red);
+    display: block;
+  }
+
+  .logo-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1rem, 3vw, 1.6rem);
+    font-style: italic;
+    color: var(--gold);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+    animation: fadeUp 1s 0.6s both;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2rem auto; width: fit-content;
+    animation: fadeUp 1s 0.8s both;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    display: block; width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .hero-divider::after { background: linear-gradient(to left, transparent, var(--gold)); }
+  .hero-divider-icon { color: var(--gold); font-size: 1.1rem; }
+
+  .hero-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    font-weight: 300;
+    max-width: 360px;
+    line-height: 1.8;
+    margin: 0 auto;
+    animation: fadeUp 1s 1s both;
+  }
+
+  .hero-btn {
+    display: inline-block;
+    margin-top: 2.5rem;
+    padding: 0.85rem 2.4rem;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background 0.3s, color 0.3s;
+    animation: fadeUp 1s 1.2s both;
+  }
+  .hero-btn:hover { background: var(--gold); color: var(--ink); }
+
+  .scroll-hint {
+    position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.7rem; letter-spacing: 0.2em;
+    animation: fadeUp 1s 1.5s both;
+  }
+  .scroll-line {
+    width: 1px; height: 40px;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.3), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(26,16,8,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+
+  .nav-logo {
+    font-family: 'Noto Serif KR', serif;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 1.5rem; }
+
+  .section-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--red);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--dark-red); }
+
+  /* ── ABOUT ── */
+  .about {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center;
+  }
+
+  @media(max-width:680px){ .about { grid-template-columns: 1fr; gap: 2rem; } }
+
+  .about-text p {
+    color: #4a3728;
+    line-height: 1.9;
+    font-size: 0.95rem;
+    font-weight: 300;
+    margin-bottom: 1rem;
+  }
+
+  .about-art {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-art svg { width: 100%; max-width: 260px; }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--cream); }
+
+  .menu-wrap { max-width: 1050px; margin: 0 auto; }
+
+  .menu-tabs {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .tab-btn {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    color: #6b4c38;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--red); color: #fff; border-color: var(--red);
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .menu-item {
+    background: var(--paper);
+    padding: 1.2rem 1.4rem;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 1rem;
+    transition: background 0.2s;
+  }
+  .menu-item:hover { background: #fff; }
+
+  .item-info { flex: 1; }
+
+  .item-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  .item-desc {
+    font-size: 0.72rem;
+    color: #8a6652;
+    line-height: 1.5;
+    font-weight: 300;
+    font-style: italic;
+  }
+
+  .item-price {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--red);
+    white-space: nowrap;
+  }
+
+  .item-weight {
+    font-size: 0.65rem;
+    color: #aaa;
+    text-align: right;
+    margin-top: 0.1rem;
+  }
+
+  .menu-tab-content { display: none; }
+  .menu-tab-content.active { display: block; }
+
+  /* ── INFO CARDS ── */
+  .info-section { background: var(--ink); color: #fff; }
+
+  .info-wrap {
+    max-width: 900px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem;
+  }
+
+  .info-card {
+    border: 1px solid rgba(212,168,84,0.2);
+    padding: 2rem 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .info-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--red);
+  }
+
+  .info-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+
+  .info-card-title {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .info-card p {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  .info-card strong { color: #fff; font-weight: 500; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0e0904;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  footer span { color: var(--red); }
+
+  /* ── DECO ── */
+  .deco-line {
+    display: flex; align-items: center; gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+  .deco-line::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, var(--border), transparent);
+  }
+
+  /* Responsive nav */
+  @media(max-width: 560px){
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="circle circle-1"></div>
+  <div class="circle circle-2"></div>
+  <div class="circle circle-3"></div>
+
+  <div class="hero-content">
+    <p class="korean-top">미 견 · 한국 식당</p>
+    <h1 class="logo-kr">МИ<span>ГЁН</span></h1>
+    <p class="logo-subtitle">Корейское кафе</p>
+    <div class="hero-divider">
+      <span class="hero-divider-icon">❋</span>
+    </div>
+    <p class="hero-desc">Подлинная корейская кухня в сердце Жезказгана. Традиционные рецепты, живые вкусы, тёплая атмосфера.</p>
+    <a href="#menu" class="hero-btn">Посмотреть меню</a>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>ВНИЗ</span>
+  </div>
+</section>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">МИ<span>ГЁН</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#menu">Меню</a></li>
+    <li><a href="#info">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- ABOUT -->
+<section id="about" style="background:var(--paper);">
+  <div class="about">
+    <div class="about-text">
+      <p class="section-label">О кафе</p>
+      <h2 class="section-title">Вкус<br><em>Кореи</em><br>в Жезказгане</h2>
+      <p>Кафе «Ми Гён» — место, где корейская кулинарная традиция встречается с домашним уютом. Мы готовим из свежих продуктов по рецептам, передающимся через поколения.</p>
+      <p>В нашем меню — горячие блюда, супы, салаты, как корейские, так и европейские. Каждое блюдо приготовлено с заботой и любовью к вкусу.</p>
+    </div>
+    <div class="about-art">
+      <!-- SVG Korean-inspired decorative illustration -->
+      <svg viewBox="0 0 260 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Plum blossom branch -->
+        <path d="M130 300 Q120 250 110 200 Q90 160 70 120 Q55 90 40 60" stroke="#C0392B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M110 200 Q130 170 155 155" stroke="#C0392B" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M90 160 Q115 140 140 130" stroke="#C0392B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M70 120 Q95 100 120 95" stroke="#C0392B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Blossoms -->
+        <g transform="translate(155,150)">
+          <circle r="10" fill="#C0392B" opacity="0.85"/>
+          <circle r="10" fill="#C0392B" opacity="0.85" transform="rotate(72) translate(14,0)"/>
+          <circle r="10" fill="#C0392B" opacity="0.85" transform="rotate(144) translate(14,0)"/>
+          <circle r="10" fill="#C0392B" opacity="0.85" transform="rotate(216) translate(14,0)"/>
+          <circle r="10" fill="#C0392B" opacity="0.85" transform="rotate(288) translate(14,0)"/>
+          <circle r="5" fill="#D4A854"/>
+        </g>
+
+        <g transform="translate(40,56)">
+          <circle r="8" fill="#C0392B" opacity="0.75"/>
+          <circle r="8" fill="#C0392B" opacity="0.75" transform="rotate(72) translate(12,0)"/>
+          <circle r="8" fill="#C0392B" opacity="0.75" transform="rotate(144) translate(12,0)"/>
+          <circle r="8" fill="#C0392B" opacity="0.75" transform="rotate(216) translate(12,0)"/>
+          <circle r="8" fill="#C0392B" opacity="0.75" transform="rotate(288) translate(12,0)"/>
+          <circle r="4" fill="#D4A854"/>
+        </g>
+
+        <g transform="translate(140,125)">
+          <circle r="7" fill="#C0392B" opacity="0.65"/>
+          <circle r="7" fill="#C0392B" opacity="0.65" transform="rotate(72) translate(10,0)"/>
+          <circle r="7" fill="#C0392B" opacity="0.65" transform="rotate(144) translate(10,0)"/>
+          <circle r="7" fill="#C0392B" opacity="0.65" transform="rotate(216) translate(10,0)"/>
+          <circle r="7" fill="#C0392B" opacity="0.65" transform="rotate(288) translate(10,0)"/>
+          <circle r="3.5" fill="#D4A854"/>
+        </g>
+
+        <!-- Small buds -->
+        <circle cx="120" cy="93" r="5" fill="#D4A854" opacity="0.6"/>
+        <circle cx="68" cy="118" r="4" fill="#D4A854" opacity="0.5"/>
+
+        <!-- Decorative circle frame -->
+        <circle cx="130" cy="155" r="118" stroke="#D4A854" stroke-width="0.5" stroke-dasharray="4 6" opacity="0.3"/>
+        <circle cx="130" cy="155" r="125" stroke="#C0392B" stroke-width="0.3" opacity="0.15"/>
+
+        <!-- Korean character ornament -->
+        <text x="130" y="280" text-anchor="middle" font-family="Noto Serif KR, serif" font-size="32" fill="#C0392B" opacity="0.12" font-weight="700">미견</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu-section">
+  <div class="menu-wrap">
+    <div class="deco-line">
+      <div>
+        <p class="section-label">Наше меню</p>
+        <h2 class="section-title">Выберите<br><em>блюдо</em></h2>
+      </div>
+    </div>
+
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="showTab('hot')">Горячие блюда</button>
+      <button class="tab-btn" onclick="showTab('soups')">Ыстык сорпалар</button>
+      <button class="tab-btn" onclick="showTab('euro-hot')">Европ. горячее</button>
+      <button class="tab-btn" onclick="showTab('salads-kr')">Корей. салаты</button>
+      <button class="tab-btn" onclick="showTab('salads-eu')">Европ. салаты</button>
+      <button class="tab-btn" onclick="showTab('sides')">Гарниры и соусы</button>
+    </div>
+
+    <!-- HOT KOREAN -->
+    <div id="tab-hot" class="menu-tab-content active">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хе из баранины</div></div><div><div class="item-price">4 500 ₸</div><div class="item-weight">450 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Мясо по-корейски</div><div class="item-desc">говядина, свинина</div></div><div><div class="item-price">4 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пульгоги</div><div class="item-desc">говядина маринованная с грибами в соевом соусе</div></div><div><div class="item-price">4 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сями</div><div class="item-desc">маринованное мясо говядины, лист салата, чеснок, перец, огурец, зелук, острый соус</div></div><div><div class="item-price">6 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Дзяю</div><div class="item-desc">свинина в кляре</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Тансуюк</div><div class="item-desc">жареная курица в кляре в кислосладком соусе</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Крылья по-тайски</div><div class="item-desc">жареные крылья в остром соусе</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ток Покки</div></div><div><div class="item-price">3 100 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ким паб в кляре (лосось)</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ким паб в кляре (мясо)</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ким паб (с лососем)</div></div><div><div class="item-price">2 800 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ким паб (с мясом)</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сундя</div><div class="item-desc">кровяная колбаса</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+      </div>
+    </div>
+
+    <!-- SOUPS -->
+    <div id="tab-soups" class="menu-tab-content">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Рамен</div></div><div><div class="item-price">3 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Юкидян</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Кимчитиге</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пибим паб</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пук тяй</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сиряги Тямури</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Кукси</div></div><div><div class="item-price">3 500 / 2 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Дензантиге с морепродуктами</div></div><div><div class="item-price">4 500 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Том ям</div></div><div><div class="item-price">4 500 ₸</div></div></div>
+      </div>
+    </div>
+
+    <!-- EURO HOT -->
+    <div id="tab-euro-hot" class="menu-tab-content">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Мясо по-боярски</div><div class="item-desc">говядина, помидоры, сыр</div></div><div><div class="item-price">5 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Рёбрышки жареные</div><div class="item-desc">баранина, говядина</div></div><div><div class="item-price">4 500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Говядина с овощами</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Манты</div><div class="item-desc">жареные</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Марийка</div><div class="item-desc">филе курицы, помидоры, сыр</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сазан жареный</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Куриные крылья в кляре</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Мясо по-казахски</div></div><div><div class="item-price">2 900 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Картошка по-домашнему</div><div class="item-desc">мясо, говядина, грибы, зелень</div></div><div><div class="item-price">2 900 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Курица с овощами</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Лагман</div><div class="item-desc">жареный, с бульоном</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пельмени с бульоном</div></div><div><div class="item-price">2 800 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Котлета жареная</div></div><div><div class="item-price">1 700 ₸</div><div class="item-weight">1 пор</div></div></div>
+      </div>
+    </div>
+
+    <!-- KOREAN SALADS -->
+    <div id="tab-salads-kr" class="menu-tab-content">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сесете</div><div class="item-desc">телячий язык</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Мулькоги</div><div class="item-desc">хе из рыбы</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хе из говядины</div></div><div><div class="item-price">3 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Касари ча</div><div class="item-desc">папоротник</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пэсиси такинге</div><div class="item-desc">жареные грибы</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Чапче</div><div class="item-desc">фунчеза по-южнокорейски с мясом и овощами</div></div><div><div class="item-price">3 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хе из требухи</div></div><div><div class="item-price">2 900 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Тонтиби</div><div class="item-desc">жареная требуха</div></div><div><div class="item-price">2 900 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Тальги тантиби</div><div class="item-desc">куриные желудки</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хями мионге</div><div class="item-desc">жареные листья перца с мясом</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Ве ча</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Нокты ча</div><div class="item-desc">проросшие бобы</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Чимчи жар. с мясом</div></div><div><div class="item-price">2 500 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Фунчеза с мясом</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Кади ча</div><div class="item-desc">жареные баклажаны с мясом</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Спаржа с мясом</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Меги ча</div><div class="item-desc">морская капуста с мясом</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Чимчи</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хе мясное</div><div class="item-desc">морковь с мясом</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Камди ча</div><div class="item-desc">салат из картофеля</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">300 г</div></div></div>
+      </div>
+    </div>
+
+    <!-- EURO SALADS -->
+    <div id="tab-salads-eu" class="menu-tab-content">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Цезарь</div><div class="item-desc">курица / семга</div></div><div><div class="item-price">3 500 / 4 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Греческий</div><div class="item-desc">помидоры, лист салата, оливки, огурцы, болгарский перец, брынза</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Малибу</div><div class="item-desc">лист салата, курица, помидоры, сухари, сыр, майонез</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Красавица</div><div class="item-desc">курица, яйцо, кукуруза, огурцы, грибы, майонез</div></div><div><div class="item-price">3 300 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Весенний</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+      </div>
+    </div>
+
+    <!-- SIDES & SAUCES -->
+    <div id="tab-sides" class="menu-tab-content">
+      <div class="menu-grid">
+        <div class="menu-item"><div class="item-info"><div class="item-name">Гарнир — Овощи</div></div><div><div class="item-price">2 000 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Гарнир — Фри</div></div><div><div class="item-price">900 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Паби (рис)</div></div><div><div class="item-price">500 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Кетчуп</div></div><div><div class="item-price">200 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Майонез</div></div><div><div class="item-price">200 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Сметана</div></div><div><div class="item-price">200 ₸</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Пигоди</div></div><div><div class="item-price">500 ₸</div><div class="item-weight">1 шт</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Хлеб</div></div><div><div class="item-price">200 ₸</div><div class="item-weight">1 пор</div></div></div>
+        <div class="menu-item"><div class="item-info"><div class="item-name">Манти</div></div><div><div class="item-price">100 ₸</div><div class="item-weight">1 шт</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info" class="info-section">
+  <div style="max-width:900px;margin:0 auto;">
+    <div style="margin-bottom:3rem;">
+      <p class="section-label" style="color:var(--gold);">Найдите нас</p>
+      <h2 class="section-title" style="color:#fff;">Контакты<br>& <em>Адрес</em></h2>
+    </div>
+    <div class="info-wrap">
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <div class="info-card-title">Адрес</div>
+        <p><strong>г. Жезказган</strong><br>ул. Гагарина, 5</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <div class="info-card-title">Написать нам</div>
+        <p style="margin-bottom:1.2rem;">Ответим на любые вопросы о меню, бронировании и доставке.</p>
+        <a href="https://wa.me/77057266674" target="_blank" style="
+          display:inline-flex;align-items:center;gap:0.6rem;
+          background:#25D366;color:#fff;
+          text-decoration:none;
+          padding:0.7rem 1.4rem;
+          font-family:'Raleway',sans-serif;
+          font-size:0.8rem;font-weight:600;
+          letter-spacing:0.1em;text-transform:uppercase;
+          transition:background 0.2s;
+        " onmouseover="this.style.background='#1ebe5d'" onmouseout="this.style.background='#25D366'">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          Написать в WhatsApp
+        </a>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <div class="info-card-title">Время работы</div>
+        <p><strong>Ежедневно</strong><br>с открытия до закрытия</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon"></div>
+        <div class="info-card-title">Кухня</div>
+        <p>Корейская и<br><strong>европейская кухня</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-family:'Noto Serif KR',serif;font-size:1.2rem;color:rgba(255,255,255,0.4);margin-bottom:0.5rem;">미견</p>
+  <p>© 2026 Кафе <span>«Ми Гён»</span> · Жезказган, ул. Гагарина 5</p>
+</footer>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll('.menu-tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>
